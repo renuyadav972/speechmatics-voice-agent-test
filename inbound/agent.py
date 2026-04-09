@@ -11,6 +11,8 @@ import base64
 import contextlib
 import json
 import os
+import time
+from dataclasses import asdict, dataclass, field
 from pathlib import Path
 from typing import TYPE_CHECKING
 
@@ -20,6 +22,7 @@ from google import genai
 from google.genai import types
 from loguru import logger
 
+from inbound.speechmatics_stt import SpeechmaticsSTT
 from utils import (
     SileroVADProcessor,
     elevenlabs_to_plivo,
@@ -31,6 +34,43 @@ if TYPE_CHECKING:
     from fastapi import WebSocket
 
 load_dotenv()
+
+# =============================================================================
+# Backend Selection
+# =============================================================================
+# STT_BACKEND=deepgram (default) | speechmatics
+# STT_PROFILE=smart (default) | adaptive | agile | external — Speechmatics only
+STT_BACKEND = os.getenv("STT_BACKEND", "deepgram").lower()
+STT_PROFILE = os.getenv("STT_PROFILE", "smart").lower()
+
+# =============================================================================
+# Per-turn timing metrics
+# =============================================================================
+
+RUNS_DIR = Path(__file__).parent.parent / "runs"
+
+
+@dataclass
+class TurnMetric:
+    """Wall-clock timestamps (seconds since call start) for one user→agent turn.
+
+    All times are relative to t0 = call start. None means the checkpoint
+    didn't fire (e.g. STT returned no transcript so the LLM never ran).
+    """
+
+    turn_index: int
+    t_user_stopped: float | None = None  # VAD speech_ended event
+    t_stt_callback: float | None = None  # STT on_transcript fired
+    t_llm_done: float | None = None  # Gemini generate_content returned
+    t_first_tts_chunk: float | None = None  # ulaw audio queued for Plivo
+    transcript: str = ""
+    response: str = ""
+
+    def perceived_latency(self) -> float | None:
+        """End-to-end: user stopped speaking → first audio chunk to caller."""
+        if self.t_user_stopped is None or self.t_first_tts_chunk is None:
+            return None
+        return self.t_first_tts_chunk - self.t_user_stopped
 
 # =============================================================================
 # Agent Configuration
@@ -260,13 +300,31 @@ class VoiceAgent:
         self._vad = SileroVADProcessor()
         self._is_responding = False
 
+        # Metrics
+        self._t0 = time.monotonic()
+        self._metrics: list[TurnMetric] = []
+        self._pending_metric: TurnMetric | None = None  # set on speech_ended, claimed on transcript
+
         prompt = system_prompt or SYSTEM_PROMPT
         if from_number:
             prompt += f"\n\nCurrent caller's phone number: {from_number}"
 
         self._llm = GeminiLLM(prompt)
         self._tts = ElevenLabsTTS()
-        self._stt = DeepgramSTT(on_transcript=self._handle_transcript)
+        if STT_BACKEND == "speechmatics":
+            self._stt = SpeechmaticsSTT(
+                on_transcript=self._handle_transcript,
+                profile=STT_PROFILE,
+                sample_rate=8000,  # Plivo's u-law → 8kHz PCM via plivo_to_deepgram
+            )
+            logger.info(f"STT backend: Speechmatics (profile={STT_PROFILE})")
+        else:
+            self._stt = DeepgramSTT(on_transcript=self._handle_transcript)
+            logger.info("STT backend: Deepgram")
+
+    def _now(self) -> float:
+        """Wall-clock seconds since call start."""
+        return time.monotonic() - self._t0
 
     async def _handle_transcript(self, transcript: str) -> None:
         """Handle transcribed text from STT."""
@@ -274,14 +332,25 @@ class VoiceAgent:
             if not transcript.strip():
                 return
 
+            # Claim or create the metric for this turn
+            metric = self._pending_metric
+            if metric is None:
+                metric = TurnMetric(turn_index=len(self._metrics))
+            self._pending_metric = None
+            metric.t_stt_callback = self._now()
+            metric.transcript = transcript
+            self._metrics.append(metric)
+
             logger.info(f"Processing user input: {transcript}")
             self._is_responding = True
 
             # Get LLM response
             response_text = await self._llm.generate_response(transcript)
+            metric.t_llm_done = self._now()
             if not response_text:
                 self._is_responding = False
                 return
+            metric.response = response_text
 
             # Synthesize speech
             tts_audio = await self._tts.synthesize(response_text)
@@ -293,7 +362,15 @@ class VoiceAgent:
             ulaw_audio = elevenlabs_to_plivo(tts_audio)
 
             # Queue for sending
+            metric.t_first_tts_chunk = self._now()
             await self._audio_queue.put(ulaw_audio)
+
+            perceived = metric.perceived_latency()
+            if perceived is not None:
+                logger.info(
+                    f"turn {metric.turn_index}: perceived latency = {perceived * 1000:.0f}ms "
+                    f"(user_stop→tts) | transcript={transcript!r}"
+                )
 
     async def run(self) -> None:
         """Run the voice agent session."""
@@ -305,11 +382,14 @@ class VoiceAgent:
             await self._tts.connect()
 
             # Send initial greeting
+            stt_name = (
+                f"Speechmatics on the {STT_PROFILE} profile"
+                if STT_BACKEND == "speechmatics"
+                else "Deepgram"
+            )
             greeting = (
-                "Hello! This is Alex, the Gemini-Deepgram-ElevenLabs "
-                "native agent. "
-                "I'm running Gemini for reasoning, "
-                "Deepgram for listening, "
+                "Hello! This is Alex. "
+                f"I'm running Gemini for reasoning, {stt_name} for listening, "
                 "and ElevenLabs for speaking. "
                 "How can I help you today?"
             )
@@ -327,7 +407,38 @@ class VoiceAgent:
             self._running = False
             await self._stt.close()
             await self._tts.close()
+            self._dump_metrics()
             logger.info(f"Voice agent ended for call {self.call_id}")
+
+    def _dump_metrics(self) -> None:
+        """Write per-turn timing JSON to runs/{call_id}-{backend}-{profile}.json."""
+        if not self._metrics:
+            logger.info("No turn metrics captured (no speech detected?)")
+            return
+        RUNS_DIR.mkdir(parents=True, exist_ok=True)
+        suffix = STT_BACKEND if STT_BACKEND == "deepgram" else f"{STT_BACKEND}-{STT_PROFILE}"
+        out = RUNS_DIR / f"{self.call_id}-{suffix}.json"
+        payload = {
+            "call_id": self.call_id,
+            "backend": STT_BACKEND,
+            "profile": STT_PROFILE if STT_BACKEND == "speechmatics" else None,
+            "from_number": self.from_number,
+            "to_number": self.to_number,
+            "turn_count": len(self._metrics),
+            "turns": [asdict(m) for m in self._metrics],
+        }
+        out.write_text(json.dumps(payload, indent=2))
+        # Print summary table to logs
+        latencies = [m.perceived_latency() for m in self._metrics if m.perceived_latency() is not None]
+        if latencies:
+            avg = sum(latencies) / len(latencies)
+            logger.info(
+                f"metrics → {out.name}  | turns={len(self._metrics)}  "
+                f"avg_perceived={avg * 1000:.0f}ms  "
+                f"min={min(latencies) * 1000:.0f}ms  max={max(latencies) * 1000:.0f}ms"
+            )
+        else:
+            logger.info(f"metrics → {out.name}  | turns={len(self._metrics)}")
 
     async def _run_streaming_tasks(self) -> None:
         """Run the concurrent streaming tasks."""
@@ -396,6 +507,12 @@ class VoiceAgent:
 
                         if speech_ended:
                             logger.debug("VAD: speech ended")
+                            # Open a new pending metric — _handle_transcript
+                            # will claim it when STT fires
+                            self._pending_metric = TurnMetric(
+                                turn_index=len(self._metrics),
+                                t_user_stopped=self._now(),
+                            )
                             self._vad.reset()
 
                 elif event == "stop":
