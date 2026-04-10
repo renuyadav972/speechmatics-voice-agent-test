@@ -382,17 +382,7 @@ class VoiceAgent:
             await self._tts.connect()
 
             # Send initial greeting
-            stt_name = (
-                f"Speechmatics on the {STT_PROFILE} profile"
-                if STT_BACKEND == "speechmatics"
-                else "Deepgram"
-            )
-            greeting = (
-                "Hello! This is Alex. "
-                f"I'm running Gemini for reasoning, {stt_name} for listening, "
-                "and ElevenLabs for speaking. "
-                "How can I help you today?"
-            )
+            greeting = "Hello, I am Alex. How can I help you today?"
             greeting_audio = await self._tts.synthesize(greeting)
             if greeting_audio:
                 ulaw_audio = elevenlabs_to_plivo(greeting_audio)

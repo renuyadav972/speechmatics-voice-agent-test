@@ -1,0 +1,116 @@
+2026-04-09 20:22:08.624 | INFO     | __main__:main:296 - Starting Gemini-Deepgram-ElevenLabs Inbound Voice Agent on port 8000
+2026-04-09 20:22:08.624 | INFO     | __main__:main:302 - Configuring Plivo webhooks...
+2026-04-09 20:22:09.333 | INFO     | __main__:configure_plivo_webhooks:84 - Updated Plivo application: Gemini_Deepgram_ElevenLabs_Agent
+2026-04-09 20:22:09.522 | INFO     | __main__:configure_plivo_webhooks:105 - Plivo webhooks configured for +18322419146
+2026-04-09 20:22:09.522 | INFO     | __main__:configure_plivo_webhooks:106 -   Answer URL: https://uncrippled-pragmatically-angelica.ngrok-free.dev/answer
+2026-04-09 20:22:09.522 | INFO     | __main__:configure_plivo_webhooks:107 -   Hangup URL: https://uncrippled-pragmatically-angelica.ngrok-free.dev/hangup
+2026-04-09 20:22:09.522 | INFO     | __main__:main:305 - Ready! Call +18322419146 to test
+INFO:     Started server process [96498]
+INFO:     Waiting for application startup.
+INFO:     Application startup complete.
+INFO:     Uvicorn running on http://0.0.0.0:8000 (Press CTRL+C to quit)
+INFO:     2600:1700:1b0:c660:126:6476:9643:df4d:0 - "GET / HTTP/1.1" 200 OK
+2026-04-09 20:22:54.282 | INFO     | inbound.server:answer_webhook:157 - Incoming call: CallUUID=5a97e98b-b728-4073-9ecc-ba20fbdc9325, From=17378029066, To=18322419146
+2026-04-09 20:22:54.285 | INFO     | inbound.server:answer_webhook:173 - WebSocket URL: wss://uncrippled-pragmatically-angelica.ngrok-free.dev/ws?body=eyJjYWxsX3V1aWQiOiAiNWE5N2U5OGItYjcyOC00MDczLTllY2MtYmEyMGZiZGM5MzI1IiwgImZyb20iOiAiMTczNzgwMjkwNjYiLCAidG8iOiAiMTgzMjI0MTkxNDYifQ==
+INFO:     18.211.27.222:0 - "POST /answer HTTP/1.1" 200 OK
+INFO:     204.89.148.70:0 - "WebSocket /ws?body=eyJjYWxsX3V1aWQiOiAiNWE5N2U5OGItYjcyOC00MDczLTllY2MtYmEyMGZiZGM5MzI1IiwgImZyb20iOiAiMTczNzgwMjkwNjYiLCAidG8iOiAiMTgzMjI0MTkxNDYifQ==" [accepted]
+2026-04-09 20:22:54.390 | INFO     | inbound.server:websocket_endpoint:243 - WebSocket connection accepted
+2026-04-09 20:22:54.390 | INFO     | inbound.server:websocket_endpoint:249 - Call metadata: {'call_uuid': '5a97e98b-b728-4073-9ecc-ba20fbdc9325', 'from': '17378029066', 'to': '18322419146'}
+INFO:     connection open
+2026-04-09 20:22:54.448 | INFO     | inbound.server:websocket_endpoint:269 - Plivo stream started: callId=5a97e98b-b728-4073-9ecc-ba20fbdc9325, streamId=2ea57e3b-29df-431f-a446-b183c3efee42
+2026-04-09 20:22:54.670 | INFO     | inbound.agent:__init__:323 - STT backend: Deepgram
+2026-04-09 20:22:54.670 | INFO     | inbound.agent:run:377 - Starting voice agent for call 5a97e98b-b728-4073-9ecc-ba20fbdc9325
+2026-04-09 20:22:54.916 | INFO     | inbound.agent:connect:130 - Connected to Deepgram STT
+2026-04-09 20:22:54.917 | INFO     | inbound.agent:connect:187 - ElevenLabs TTS client initialized
+2026-04-09 20:22:56.028 | DEBUG    | inbound.agent:synthesize:211 - ElevenLabs TTS: synthesized 138206 bytes
+2026-04-09 20:23:00.349 | DEBUG    | utils:process:222 - VAD: speech started (prob=0.56)
+2026-04-09 20:23:02.539 | INFO     | inbound.agent:_receive_loop:146 - STT transcript: Hi, Alex. Can you help me with something?
+2026-04-09 20:23:02.540 | INFO     | inbound.agent:_handle_transcript:344 - Processing user input: Hi, Alex. Can you help me with something?
+2026-04-09 20:23:02.666 | DEBUG    | utils:process:230 - VAD: speech ended (prob=0.01)
+2026-04-09 20:23:02.666 | DEBUG    | inbound.agent:_receive_from_plivo:499 - VAD: speech ended
+2026-04-09 20:23:03.341 | INFO     | inbound.agent:generate_response:258 - LLM response: Hi there! Of course, I'd love to help. What's on your mind?
+...
+2026-04-09 20:23:03.617 | DEBUG    | inbound.agent:synthesize:211 - ElevenLabs TTS: synthesized 164954 bytes
+2026-04-09 20:23:08.282 | DEBUG    | utils:process:222 - VAD: speech started (prob=0.61)
+2026-04-09 20:23:08.283 | INFO     | inbound.agent:_receive_from_plivo:484 - Barge-in detected, clearing audio queue
+2026-04-09 20:23:10.051 | INFO     | inbound.agent:_receive_loop:146 - STT transcript: What's the capital of France?
+2026-04-09 20:23:10.051 | INFO     | inbound.agent:_handle_transcript:344 - Processing user input: What's the capital of France?
+2026-04-09 20:23:10.101 | DEBUG    | utils:process:230 - VAD: speech ended (prob=0.01)
+2026-04-09 20:23:10.101 | DEBUG    | inbound.agent:_receive_from_plivo:499 - VAD: speech ended
+2026-04-09 20:23:10.692 | INFO     | inbound.agent:generate_response:258 - LLM response: The capital of France is Paris. It's a beautiful city!
+...
+2026-04-09 20:23:10.947 | DEBUG    | inbound.agent:synthesize:211 - ElevenLabs TTS: synthesized 178330 bytes
+2026-04-09 20:23:10.971 | INFO     | inbound.agent:_handle_transcript:370 - turn 1: perceived latency = 8311ms (user_stop→tts) | transcript="What's the capital of France?"
+2026-04-09 20:23:16.479 | DEBUG    | utils:process:222 - VAD: speech started (prob=0.62)
+2026-04-09 20:23:16.480 | INFO     | inbound.agent:_receive_from_plivo:484 - Barge-in detected, clearing audio queue
+2026-04-09 20:23:18.702 | INFO     | inbound.agent:_receive_loop:146 - STT transcript: And what's the population of that city?
+2026-04-09 20:23:18.703 | INFO     | inbound.agent:_handle_transcript:344 - Processing user input: And what's the population of that city?
+2026-04-09 20:23:18.838 | DEBUG    | utils:process:230 - VAD: speech ended (prob=0.01)
+2026-04-09 20:23:18.839 | DEBUG    | inbound.agent:_receive_from_plivo:499 - VAD: speech ended
+2026-04-09 20:23:19.420 | INFO     | inbound.agent:generate_response:258 - LLM response: According to recent estimates, the population of Paris is around two point one million people.
+...
+2026-04-09 20:23:19.740 | DEBUG    | inbound.agent:synthesize:211 - ElevenLabs TTS: synthesized 276410 bytes
+2026-04-09 20:23:19.761 | INFO     | inbound.agent:_handle_transcript:370 - turn 2: perceived latency = 9664ms (user_stop→tts) | transcript="And what's the population of that city?"
+2026-04-09 20:23:27.796 | DEBUG    | utils:process:222 - VAD: speech started (prob=0.97)
+2026-04-09 20:23:27.797 | INFO     | inbound.agent:_receive_from_plivo:484 - Barge-in detected, clearing audio queue
+2026-04-09 20:23:28.400 | INFO     | inbound.agent:_receive_loop:146 - STT transcript: Wow.
+2026-04-09 20:23:28.400 | INFO     | inbound.agent:_handle_transcript:344 - Processing user input: Wow.
+2026-04-09 20:23:29.064 | INFO     | inbound.agent:generate_response:258 - LLM response: It is quite a bustling place! Is there anything else I can help you with today?
+...
+2026-04-09 20:23:29.337 | DEBUG    | inbound.agent:synthesize:211 - ElevenLabs TTS: synthesized 238516 bytes
+2026-04-09 20:23:29.375 | INFO     | inbound.agent:_handle_transcript:370 - turn 3: perceived latency = 10538ms (user_stop→tts) | transcript='Wow.'
+2026-04-09 20:23:30.321 | INFO     | inbound.agent:_receive_loop:146 - STT transcript: How does it compare to New York?
+2026-04-09 20:23:30.322 | INFO     | inbound.agent:_handle_transcript:344 - Processing user input: How does it compare to New York?
+2026-04-09 20:23:30.435 | DEBUG    | utils:process:230 - VAD: speech ended (prob=0.01)
+2026-04-09 20:23:30.436 | DEBUG    | inbound.agent:_receive_from_plivo:499 - VAD: speech ended
+2026-04-09 20:23:30.989 | INFO     | inbound.agent:generate_response:258 - LLM response: New York City has a significantly larger population than Paris. New York is estimated to have over e...
+2026-04-09 20:23:31.327 | DEBUG    | inbound.agent:synthesize:211 - ElevenLabs TTS: synthesized 410158 bytes
+2026-04-09 20:23:44.493 | DEBUG    | utils:process:222 - VAD: speech started (prob=0.93)
+2026-04-09 20:23:44.494 | INFO     | inbound.agent:_receive_from_plivo:484 - Barge-in detected, clearing audio queue
+2026-04-09 20:23:45.394 | DEBUG    | utils:process:230 - VAD: speech ended (prob=0.03)
+2026-04-09 20:23:45.395 | DEBUG    | inbound.agent:_receive_from_plivo:499 - VAD: speech ended
+2026-04-09 20:23:45.713 | INFO     | inbound.agent:_receive_loop:146 - STT transcript: Oh,
+2026-04-09 20:23:45.714 | INFO     | inbound.agent:_handle_transcript:344 - Processing user input: Oh,
+2026-04-09 20:23:45.723 | DEBUG    | utils:process:222 - VAD: speech started (prob=0.53)
+2026-04-09 20:23:45.723 | INFO     | inbound.agent:_receive_from_plivo:484 - Barge-in detected, clearing audio queue
+2026-04-09 20:23:46.380 | INFO     | inbound.agent:generate_response:258 - LLM response: Yeah, New York is one of the most populous cities in the world. Did you have any other questions abo...
+2026-04-09 20:23:46.734 | DEBUG    | inbound.agent:synthesize:211 - ElevenLabs TTS: synthesized 289786 bytes
+2026-04-09 20:23:46.773 | INFO     | inbound.agent:_handle_transcript:370 - turn 5: perceived latency = 1378ms (user_stop→tts) | transcript='Oh,'
+2026-04-09 20:23:49.104 | INFO     | inbound.agent:_receive_loop:146 - STT transcript: okay. Can you tell me one more interesting fact about New York?
+2026-04-09 20:23:49.105 | INFO     | inbound.agent:_handle_transcript:344 - Processing user input: okay. Can you tell me one more interesting fact about New York?
+2026-04-09 20:23:49.152 | DEBUG    | utils:process:230 - VAD: speech ended (prob=0.01)
+2026-04-09 20:23:49.152 | DEBUG    | inbound.agent:_receive_from_plivo:499 - VAD: speech ended
+2026-04-09 20:23:49.836 | INFO     | inbound.agent:generate_response:258 - LLM response: Sure! How about this: Central Park, one of New York's most famous landmarks, is actually man made.
+...
+2026-04-09 20:23:50.166 | DEBUG    | inbound.agent:synthesize:211 - ElevenLabs TTS: synthesized 403470 bytes
+2026-04-09 20:24:03.333 | DEBUG    | utils:process:222 - VAD: speech started (prob=0.96)
+2026-04-09 20:24:03.333 | INFO     | inbound.agent:_receive_from_plivo:484 - Barge-in detected, clearing audio queue
+2026-04-09 20:24:04.552 | DEBUG    | utils:process:230 - VAD: speech ended (prob=0.06)
+2026-04-09 20:24:04.553 | DEBUG    | inbound.agent:_receive_from_plivo:499 - VAD: speech ended
+2026-04-09 20:24:04.754 | INFO     | inbound.agent:_receive_loop:146 - STT transcript: Okay.
+2026-04-09 20:24:04.754 | INFO     | inbound.agent:_handle_transcript:344 - Processing user input: Okay.
+2026-04-09 20:24:04.794 | DEBUG    | utils:process:222 - VAD: speech started (prob=0.97)
+2026-04-09 20:24:04.795 | INFO     | inbound.agent:_receive_from_plivo:484 - Barge-in detected, clearing audio queue
+2026-04-09 20:24:05.410 | INFO     | inbound.agent:generate_response:258 - LLM response: Alright. Was there anything else I can help you with?
+...
+2026-04-09 20:24:05.721 | DEBUG    | inbound.agent:synthesize:211 - ElevenLabs TTS: synthesized 131518 bytes
+2026-04-09 20:24:05.744 | INFO     | inbound.agent:_handle_transcript:370 - turn 7: perceived latency = 1191ms (user_stop→tts) | transcript='Okay.'
+2026-04-09 20:24:06.421 | INFO     | inbound.agent:_receive_loop:146 - STT transcript: You so much for chatting with me.
+2026-04-09 20:24:06.422 | INFO     | inbound.agent:_handle_transcript:344 - Processing user input: You so much for chatting with me.
+2026-04-09 20:24:06.573 | DEBUG    | utils:process:230 - VAD: speech ended (prob=0.01)
+2026-04-09 20:24:06.573 | DEBUG    | inbound.agent:_receive_from_plivo:499 - VAD: speech ended
+2026-04-09 20:24:07.239 | INFO     | inbound.agent:generate_response:258 - LLM response: You're very welcome! I enjoyed our conversation as well. Feel free to reach out if you have any more...
+2026-04-09 20:24:07.580 | DEBUG    | inbound.agent:synthesize:211 - ElevenLabs TTS: synthesized 349972 bytes
+2026-04-09 20:24:07.794 | DEBUG    | utils:process:222 - VAD: speech started (prob=0.60)
+2026-04-09 20:24:07.794 | INFO     | inbound.agent:_receive_from_plivo:484 - Barge-in detected, clearing audio queue
+2026-04-09 20:24:08.095 | DEBUG    | utils:process:230 - VAD: speech ended (prob=0.29)
+2026-04-09 20:24:08.095 | DEBUG    | inbound.agent:_receive_from_plivo:499 - VAD: speech ended
+INFO:     connection closed
+2026-04-09 20:24:12.618 | INFO     | inbound.agent:_dump_metrics:425 - metrics → 5a97e98b-b728-4073-9ecc-ba20fbdc9325-deepgram.json  | turns=9  avg_perceived=6216ms  min=1191ms  max=10538ms
+2026-04-09 20:24:12.618 | INFO     | inbound.agent:run:401 - Voice agent ended for call 5a97e98b-b728-4073-9ecc-ba20fbdc9325
+2026-04-09 20:24:13.128 | INFO     | inbound.server:hangup_webhook:194 - Call ended: CallUUID=5a97e98b-b728-4073-9ecc-ba20fbdc9325, Duration=79s, HangupCause=NORMAL_CLEARING
+INFO:     18.211.55.148:0 - "POST /hangup HTTP/1.1" 200 OK
+INFO:     Shutting down
+INFO:     Waiting for application shutdown.
+INFO:     Application shutdown complete.
+INFO:     Finished server process [96498]

@@ -1,0 +1,206 @@
+2026-04-09 20:28:20.572 | INFO     | __main__:main:296 - Starting Gemini-Deepgram-ElevenLabs Inbound Voice Agent on port 8000
+2026-04-09 20:28:20.572 | INFO     | __main__:main:302 - Configuring Plivo webhooks...
+2026-04-09 20:28:21.385 | INFO     | __main__:configure_plivo_webhooks:84 - Updated Plivo application: Gemini_Deepgram_ElevenLabs_Agent
+2026-04-09 20:28:21.565 | INFO     | __main__:configure_plivo_webhooks:105 - Plivo webhooks configured for +18322419146
+2026-04-09 20:28:21.565 | INFO     | __main__:configure_plivo_webhooks:106 -   Answer URL: https://uncrippled-pragmatically-angelica.ngrok-free.dev/answer
+2026-04-09 20:28:21.565 | INFO     | __main__:configure_plivo_webhooks:107 -   Hangup URL: https://uncrippled-pragmatically-angelica.ngrok-free.dev/hangup
+2026-04-09 20:28:21.565 | INFO     | __main__:main:305 - Ready! Call +18322419146 to test
+INFO:     Started server process [98134]
+INFO:     Waiting for application startup.
+INFO:     Application startup complete.
+INFO:     Uvicorn running on http://0.0.0.0:8000 (Press CTRL+C to quit)
+INFO:     2600:1700:1b0:c660:126:6476:9643:df4d:0 - "GET / HTTP/1.1" 200 OK
+2026-04-09 20:29:17.977 | INFO     | inbound.server:answer_webhook:157 - Incoming call: CallUUID=7fdae20f-7ea9-4f45-bedc-d7537721467b, From=17378029066, To=18322419146
+2026-04-09 20:29:17.979 | INFO     | inbound.server:answer_webhook:173 - WebSocket URL: wss://uncrippled-pragmatically-angelica.ngrok-free.dev/ws?body=eyJjYWxsX3V1aWQiOiAiN2ZkYWUyMGYtN2VhOS00ZjQ1LWJlZGMtZDc1Mzc3MjE0NjdiIiwgImZyb20iOiAiMTczNzgwMjkwNjYiLCAidG8iOiAiMTgzMjI0MTkxNDYifQ==
+INFO:     18.211.27.222:0 - "POST /answer HTTP/1.1" 200 OK
+INFO:     18.211.27.222:0 - "WebSocket /ws?body=eyJjYWxsX3V1aWQiOiAiN2ZkYWUyMGYtN2VhOS00ZjQ1LWJlZGMtZDc1Mzc3MjE0NjdiIiwgImZyb20iOiAiMTczNzgwMjkwNjYiLCAidG8iOiAiMTgzMjI0MTkxNDYifQ==" [accepted]
+2026-04-09 20:29:18.088 | INFO     | inbound.server:websocket_endpoint:243 - WebSocket connection accepted
+2026-04-09 20:29:18.088 | INFO     | inbound.server:websocket_endpoint:249 - Call metadata: {'call_uuid': '7fdae20f-7ea9-4f45-bedc-d7537721467b', 'from': '17378029066', 'to': '18322419146'}
+INFO:     connection open
+2026-04-09 20:29:18.147 | INFO     | inbound.server:websocket_endpoint:269 - Plivo stream started: callId=7fdae20f-7ea9-4f45-bedc-d7537721467b, streamId=bf4f4852-b386-4b29-bcd4-eebfcfe168bc
+2026-04-09 20:29:18.407 | INFO     | inbound.agent:__init__:320 - STT backend: Speechmatics (profile=smart)
+2026-04-09 20:29:18.407 | INFO     | inbound.agent:run:377 - Starting voice agent for call 7fdae20f-7ea9-4f45-bedc-d7537721467b
+2026-04-09 20:29:18.819 | INFO     | inbound.speechmatics_stt:connect:84 - Connected to Speechmatics Voice Agent API (profile=smart, sample_rate=8000)
+2026-04-09 20:29:18.820 | INFO     | inbound.agent:connect:187 - ElevenLabs TTS client initialized
+2026-04-09 20:29:18.910 | INFO     | inbound.speechmatics_stt:_handle_message:176 - Speechmatics info: 1 concurrent sessions active out of quota 50
+2026-04-09 20:29:19.028 | INFO     | inbound.speechmatics_stt:_handle_message:176 - Speechmatics info: Running recognition using a broadcast model quality.
+2026-04-09 20:29:19.158 | DEBUG    | inbound.agent:synthesize:211 - ElevenLabs TTS: synthesized 144892 bytes
+2026-04-09 20:29:23.790 | DEBUG    | utils:process:222 - VAD: speech started (prob=0.95)
+2026-04-09 20:29:26.139 | INFO     | inbound.speechmatics_stt:_handle_message:161 - STT EndOfTurn (turn_id=0): Can you.
+2026-04-09 20:29:26.140 | INFO     | inbound.agent:_handle_transcript:344 - Processing user input: Can you.
+2026-04-09 20:29:26.883 | INFO     | inbound.agent:generate_response:258 - LLM response: I can. How can I help you today?
+...
+2026-04-09 20:29:27.123 | DEBUG    | inbound.agent:synthesize:211 - ElevenLabs TTS: synthesized 95852 bytes
+2026-04-09 20:29:28.071 | DEBUG    | utils:process:230 - VAD: speech ended (prob=0.00)
+2026-04-09 20:29:28.071 | DEBUG    | inbound.agent:_receive_from_plivo:499 - VAD: speech ended
+2026-04-09 20:29:29.035 | INFO     | inbound.speechmatics_stt:_handle_message:161 - STT EndOfTurn (turn_id=1): Tell me what the capital of France.
+2026-04-09 20:29:29.036 | INFO     | inbound.agent:_handle_transcript:344 - Processing user input: Tell me what the capital of France.
+2026-04-09 20:29:29.677 | INFO     | inbound.agent:generate_response:258 - LLM response: The capital of France is Paris. It's a beautiful city!
+...
+2026-04-09 20:29:29.936 | DEBUG    | inbound.agent:synthesize:211 - ElevenLabs TTS: synthesized 182788 bytes
+2026-04-09 20:29:29.957 | INFO     | inbound.agent:_handle_transcript:370 - turn 1: perceived latency = 1885ms (user_stop→tts) | transcript='Tell me what the capital of France.'
+2026-04-09 20:29:35.590 | DEBUG    | utils:process:222 - VAD: speech started (prob=0.85)
+2026-04-09 20:29:35.591 | INFO     | inbound.agent:_receive_from_plivo:484 - Barge-in detected, clearing audio queue
+2026-04-09 20:29:37.681 | INFO     | inbound.speechmatics_stt:_handle_message:161 - STT EndOfTurn (turn_id=2): The population of.
+2026-04-09 20:29:37.682 | INFO     | inbound.agent:_handle_transcript:344 - Processing user input: The population of.
+2026-04-09 20:29:38.372 | INFO     | inbound.agent:generate_response:258 - LLM response: The population of the world is estimated to be around eight billion people. Is there a specific popu...
+2026-04-09 20:29:38.413 | DEBUG    | utils:process:230 - VAD: speech ended (prob=0.01)
+2026-04-09 20:29:38.413 | DEBUG    | inbound.agent:_receive_from_plivo:499 - VAD: speech ended
+2026-04-09 20:29:38.736 | DEBUG    | inbound.agent:synthesize:211 - ElevenLabs TTS: synthesized 374492 bytes
+2026-04-09 20:29:39.113 | INFO     | inbound.speechmatics_stt:_handle_message:161 - STT EndOfTurn (turn_id=3): Paris.
+2026-04-09 20:29:39.114 | INFO     | inbound.agent:_handle_transcript:344 - Processing user input: Paris.
+2026-04-09 20:29:39.766 | INFO     | inbound.agent:generate_response:258 - LLM response: The population of Paris is around two point one million people within the city limits.
+...
+2026-04-09 20:29:40.045 | DEBUG    | inbound.agent:synthesize:211 - ElevenLabs TTS: synthesized 238516 bytes
+2026-04-09 20:29:40.088 | INFO     | inbound.agent:_handle_transcript:370 - turn 3: perceived latency = 1675ms (user_stop→tts) | transcript='Paris.'
+2026-04-09 20:29:53.849 | DEBUG    | utils:process:222 - VAD: speech started (prob=0.92)
+2026-04-09 20:29:53.850 | INFO     | inbound.agent:_receive_from_plivo:484 - Barge-in detected, clearing audio queue
+2026-04-09 20:29:54.958 | INFO     | inbound.speechmatics_stt:_handle_message:161 - STT EndOfTurn (turn_id=4): And.
+2026-04-09 20:29:54.959 | INFO     | inbound.agent:_handle_transcript:344 - Processing user input: And.
+2026-04-09 20:29:55.656 | INFO     | inbound.agent:generate_response:258 - LLM response: And...? What else can I help you with?
+...
+2026-04-09 20:29:55.964 | DEBUG    | inbound.agent:synthesize:211 - ElevenLabs TTS: synthesized 120372 bytes
+2026-04-09 20:29:56.531 | DEBUG    | utils:process:230 - VAD: speech ended (prob=0.01)
+2026-04-09 20:29:56.531 | DEBUG    | inbound.agent:_receive_from_plivo:499 - VAD: speech ended
+2026-04-09 20:29:57.117 | INFO     | inbound.speechmatics_stt:_handle_message:161 - STT EndOfTurn (turn_id=5): Does that compare to New York?
+2026-04-09 20:29:57.117 | INFO     | inbound.agent:_handle_transcript:344 - Processing user input: Does that compare to New York?
+2026-04-09 20:29:57.674 | INFO     | inbound.agent:generate_response:258 - LLM response: New York City has a population of over eight million, so it is significantly larger than Paris.
+...
+2026-04-09 20:29:57.971 | DEBUG    | inbound.agent:synthesize:211 - ElevenLabs TTS: synthesized 289786 bytes
+2026-04-09 20:29:58.007 | INFO     | inbound.agent:_handle_transcript:370 - turn 5: perceived latency = 1476ms (user_stop→tts) | transcript='Does that compare to New York?'
+2026-04-09 20:30:07.137 | DEBUG    | utils:process:222 - VAD: speech started (prob=0.91)
+2026-04-09 20:30:07.137 | INFO     | inbound.agent:_receive_from_plivo:484 - Barge-in detected, clearing audio queue
+2026-04-09 20:30:09.949 | DEBUG    | utils:process:230 - VAD: speech ended (prob=0.00)
+2026-04-09 20:30:09.950 | DEBUG    | inbound.agent:_receive_from_plivo:499 - VAD: speech ended
+2026-04-09 20:30:10.081 | INFO     | inbound.speechmatics_stt:_handle_message:161 - STT EndOfTurn (turn_id=6): Can you tell me. Interesting fact about the.
+2026-04-09 20:30:10.081 | INFO     | inbound.agent:_handle_transcript:344 - Processing user input: Can you tell me. Interesting fact about the.
+2026-04-09 20:30:10.824 | INFO     | inbound.agent:generate_response:258 - LLM response: Okay, can you please finish your question? I need to know what you're asking about to give you an in...
+2026-04-09 20:30:11.121 | DEBUG    | inbound.agent:synthesize:211 - ElevenLabs TTS: synthesized 325450 bytes
+2026-04-09 20:30:11.148 | INFO     | inbound.agent:_handle_transcript:370 - turn 6: perceived latency = 1198ms (user_stop→tts) | transcript='Can you tell me. Interesting fact about the.'
+2026-04-09 20:30:19.150 | DEBUG    | utils:process:222 - VAD: speech started (prob=0.99)
+2026-04-09 20:30:19.151 | INFO     | inbound.agent:_receive_from_plivo:484 - Barge-in detected, clearing audio queue
+2026-04-09 20:30:23.032 | INFO     | inbound.speechmatics_stt:_handle_message:161 - STT EndOfTurn (turn_id=7): Can you tell me one interesting fact about new.
+2026-04-09 20:30:23.033 | INFO     | inbound.agent:_handle_transcript:344 - Processing user input: Can you tell me one interesting fact about new.
+2026-04-09 20:30:23.471 | DEBUG    | utils:process:230 - VAD: speech ended (prob=0.00)
+2026-04-09 20:30:23.473 | DEBUG    | inbound.agent:_receive_from_plivo:499 - VAD: speech ended
+2026-04-09 20:30:23.866 | INFO     | inbound.agent:generate_response:258 - LLM response: Sure. Here's an interesting fact about New York City: it has more people than forty US states!
+...
+2026-04-09 20:30:24.173 | DEBUG    | inbound.agent:synthesize:211 - ElevenLabs TTS: synthesized 316534 bytes
+2026-04-09 20:30:24.208 | INFO     | inbound.speechmatics_stt:_handle_message:161 - STT EndOfTurn (turn_id=8): York.
+2026-04-09 20:30:24.208 | INFO     | inbound.agent:_handle_transcript:344 - Processing user input: York.
+2026-04-09 20:30:24.814 | INFO     | inbound.agent:generate_response:258 - LLM response: Okay, is there anything else I can help you with regarding New York?
+...
+2026-04-09 20:30:25.068 | DEBUG    | inbound.agent:synthesize:211 - ElevenLabs TTS: synthesized 171642 bytes
+2026-04-09 20:30:25.095 | INFO     | inbound.agent:_handle_transcript:370 - turn 8: perceived latency = 1622ms (user_stop→tts) | transcript='York.'
+INFO:     connection closed
+2026-04-09 20:30:31.427 | INFO     | inbound.speechmatics_stt:close:114 - Speechmatics STT closed
+2026-04-09 20:30:31.431 | INFO     | inbound.agent:_dump_metrics:425 - metrics → 7fdae20f-7ea9-4f45-bedc-d7537721467b-speechmatics-smart.json  | turns=9  avg_perceived=1571ms  min=1198ms  max=1885ms
+2026-04-09 20:30:31.431 | INFO     | inbound.agent:run:401 - Voice agent ended for call 7fdae20f-7ea9-4f45-bedc-d7537721467b
+2026-04-09 20:30:31.703 | INFO     | inbound.server:hangup_webhook:194 - Call ended: CallUUID=7fdae20f-7ea9-4f45-bedc-d7537721467b, Duration=74s, HangupCause=NORMAL_CLEARING
+INFO:     18.211.55.148:0 - "POST /hangup HTTP/1.1" 200 OK
+2026-04-09 20:47:42.879 | INFO     | inbound.server:answer_webhook:157 - Incoming call: CallUUID=b0d67f15-9c91-47a9-b26b-99361ae85b85, From=17378029066, To=18322419146
+2026-04-09 20:47:42.880 | INFO     | inbound.server:answer_webhook:173 - WebSocket URL: wss://uncrippled-pragmatically-angelica.ngrok-free.dev/ws?body=eyJjYWxsX3V1aWQiOiAiYjBkNjdmMTUtOWM5MS00N2E5LWIyNmItOTkzNjFhZTg1Yjg1IiwgImZyb20iOiAiMTczNzgwMjkwNjYiLCAidG8iOiAiMTgzMjI0MTkxNDYifQ==
+INFO:     18.211.27.222:0 - "POST /answer HTTP/1.1" 200 OK
+INFO:     204.89.148.70:0 - "WebSocket /ws?body=eyJjYWxsX3V1aWQiOiAiYjBkNjdmMTUtOWM5MS00N2E5LWIyNmItOTkzNjFhZTg1Yjg1IiwgImZyb20iOiAiMTczNzgwMjkwNjYiLCAidG8iOiAiMTgzMjI0MTkxNDYifQ==" [accepted]
+2026-04-09 20:47:42.983 | INFO     | inbound.server:websocket_endpoint:243 - WebSocket connection accepted
+2026-04-09 20:47:42.983 | INFO     | inbound.server:websocket_endpoint:249 - Call metadata: {'call_uuid': 'b0d67f15-9c91-47a9-b26b-99361ae85b85', 'from': '17378029066', 'to': '18322419146'}
+INFO:     connection open
+2026-04-09 20:47:43.041 | INFO     | inbound.server:websocket_endpoint:269 - Plivo stream started: callId=b0d67f15-9c91-47a9-b26b-99361ae85b85, streamId=69034c5c-73d9-43a0-8955-9fceeb21fae7
+2026-04-09 20:47:43.195 | INFO     | inbound.agent:__init__:320 - STT backend: Speechmatics (profile=smart)
+2026-04-09 20:47:43.195 | INFO     | inbound.agent:run:377 - Starting voice agent for call b0d67f15-9c91-47a9-b26b-99361ae85b85
+2026-04-09 20:47:43.564 | INFO     | inbound.speechmatics_stt:connect:84 - Connected to Speechmatics Voice Agent API (profile=smart, sample_rate=8000)
+2026-04-09 20:47:43.566 | INFO     | inbound.agent:connect:187 - ElevenLabs TTS client initialized
+2026-04-09 20:47:43.650 | INFO     | inbound.speechmatics_stt:_handle_message:176 - Speechmatics info: 1 concurrent sessions active out of quota 50
+2026-04-09 20:47:43.778 | INFO     | inbound.speechmatics_stt:_handle_message:176 - Speechmatics info: Running recognition using a broadcast model quality.
+2026-04-09 20:47:43.947 | DEBUG    | inbound.agent:synthesize:211 - ElevenLabs TTS: synthesized 131518 bytes
+2026-04-09 20:47:48.170 | DEBUG    | utils:process:222 - VAD: speech started (prob=0.86)
+2026-04-09 20:47:49.594 | INFO     | inbound.speechmatics_stt:_handle_message:161 - STT EndOfTurn (turn_id=0): Can you tell me?
+2026-04-09 20:47:49.594 | INFO     | inbound.agent:_handle_transcript:344 - Processing user input: Can you tell me?
+2026-04-09 20:47:50.259 | INFO     | inbound.agent:generate_response:258 - LLM response: Tell you what? I'm ready when you are.
+...
+2026-04-09 20:47:50.514 | DEBUG    | inbound.agent:synthesize:211 - ElevenLabs TTS: synthesized 122602 bytes
+2026-04-09 20:47:51.147 | DEBUG    | utils:process:230 - VAD: speech ended (prob=0.00)
+2026-04-09 20:47:51.147 | DEBUG    | inbound.agent:_receive_from_plivo:499 - VAD: speech ended
+2026-04-09 20:47:51.756 | INFO     | inbound.speechmatics_stt:_handle_message:161 - STT EndOfTurn (turn_id=1): About the. Of France.
+2026-04-09 20:47:51.756 | INFO     | inbound.agent:_handle_transcript:344 - Processing user input: About the. Of France.
+2026-04-09 20:47:52.454 | INFO     | inbound.agent:generate_response:258 - LLM response: I'm sorry, can you please clarify what you're asking about France?
+...
+2026-04-09 20:47:54.215 | DEBUG    | inbound.agent:synthesize:211 - ElevenLabs TTS: synthesized 171642 bytes
+2026-04-09 20:47:54.237 | INFO     | inbound.agent:_handle_transcript:370 - turn 1: perceived latency = 3090ms (user_stop→tts) | transcript='About the. Of France.'
+INFO:     connection closed
+2026-04-09 20:47:58.390 | INFO     | inbound.speechmatics_stt:close:114 - Speechmatics STT closed
+2026-04-09 20:47:58.395 | INFO     | inbound.agent:_dump_metrics:425 - metrics → b0d67f15-9c91-47a9-b26b-99361ae85b85-speechmatics-smart.json  | turns=2  avg_perceived=3090ms  min=3090ms  max=3090ms
+2026-04-09 20:47:58.395 | INFO     | inbound.agent:run:401 - Voice agent ended for call b0d67f15-9c91-47a9-b26b-99361ae85b85
+2026-04-09 20:47:58.848 | INFO     | inbound.server:hangup_webhook:194 - Call ended: CallUUID=b0d67f15-9c91-47a9-b26b-99361ae85b85, Duration=16s, HangupCause=NORMAL_CLEARING
+INFO:     18.211.55.148:0 - "POST /hangup HTTP/1.1" 200 OK
+2026-04-09 20:47:59.898 | INFO     | inbound.server:answer_webhook:157 - Incoming call: CallUUID=7c1f8a2d-bb4c-4985-bd80-9a8ed4e19355, From=17378029066, To=18322419146
+2026-04-09 20:47:59.898 | INFO     | inbound.server:answer_webhook:173 - WebSocket URL: wss://uncrippled-pragmatically-angelica.ngrok-free.dev/ws?body=eyJjYWxsX3V1aWQiOiAiN2MxZjhhMmQtYmI0Yy00OTg1LWJkODAtOWE4ZWQ0ZTE5MzU1IiwgImZyb20iOiAiMTczNzgwMjkwNjYiLCAidG8iOiAiMTgzMjI0MTkxNDYifQ==
+INFO:     18.211.55.148:0 - "POST /answer HTTP/1.1" 200 OK
+INFO:     204.89.148.70:0 - "WebSocket /ws?body=eyJjYWxsX3V1aWQiOiAiN2MxZjhhMmQtYmI0Yy00OTg1LWJkODAtOWE4ZWQ0ZTE5MzU1IiwgImZyb20iOiAiMTczNzgwMjkwNjYiLCAidG8iOiAiMTgzMjI0MTkxNDYifQ==" [accepted]
+2026-04-09 20:47:59.998 | INFO     | inbound.server:websocket_endpoint:243 - WebSocket connection accepted
+2026-04-09 20:47:59.998 | INFO     | inbound.server:websocket_endpoint:249 - Call metadata: {'call_uuid': '7c1f8a2d-bb4c-4985-bd80-9a8ed4e19355', 'from': '17378029066', 'to': '18322419146'}
+INFO:     connection open
+2026-04-09 20:48:00.054 | INFO     | inbound.server:websocket_endpoint:269 - Plivo stream started: callId=7c1f8a2d-bb4c-4985-bd80-9a8ed4e19355, streamId=a09b13ac-2e0a-4bdc-aa0c-e4c0b6f4d7de
+2026-04-09 20:48:00.201 | INFO     | inbound.agent:__init__:320 - STT backend: Speechmatics (profile=smart)
+2026-04-09 20:48:00.201 | INFO     | inbound.agent:run:377 - Starting voice agent for call 7c1f8a2d-bb4c-4985-bd80-9a8ed4e19355
+2026-04-09 20:48:00.485 | INFO     | inbound.speechmatics_stt:connect:84 - Connected to Speechmatics Voice Agent API (profile=smart, sample_rate=8000)
+2026-04-09 20:48:00.486 | INFO     | inbound.agent:connect:187 - ElevenLabs TTS client initialized
+2026-04-09 20:48:00.563 | INFO     | inbound.speechmatics_stt:_handle_message:176 - Speechmatics info: 1 concurrent sessions active out of quota 50
+2026-04-09 20:48:00.666 | INFO     | inbound.speechmatics_stt:_handle_message:176 - Speechmatics info: Running recognition using a broadcast model quality.
+2026-04-09 20:48:00.785 | DEBUG    | inbound.agent:synthesize:211 - ElevenLabs TTS: synthesized 147122 bytes
+2026-04-09 20:48:05.289 | DEBUG    | utils:process:222 - VAD: speech started (prob=0.84)
+2026-04-09 20:48:08.970 | DEBUG    | utils:process:230 - VAD: speech ended (prob=0.01)
+2026-04-09 20:48:08.971 | DEBUG    | inbound.agent:_receive_from_plivo:499 - VAD: speech ended
+2026-04-09 20:48:09.527 | INFO     | inbound.speechmatics_stt:_handle_message:161 - STT EndOfTurn (turn_id=0): Wanted to know what's the capital of France?
+2026-04-09 20:48:09.527 | INFO     | inbound.agent:_handle_transcript:344 - Processing user input: Wanted to know what's the capital of France?
+2026-04-09 20:48:10.293 | INFO     | inbound.agent:generate_response:258 - LLM response: The capital of France is Paris. It's a beautiful city with a rich history and culture.
+...
+2026-04-09 20:48:10.599 | DEBUG    | inbound.agent:synthesize:211 - ElevenLabs TTS: synthesized 300930 bytes
+2026-04-09 20:48:10.641 | INFO     | inbound.agent:_handle_transcript:370 - turn 0: perceived latency = 1670ms (user_stop→tts) | transcript="Wanted to know what's the capital of France?"
+2026-04-09 20:48:19.149 | DEBUG    | utils:process:222 - VAD: speech started (prob=0.94)
+2026-04-09 20:48:19.151 | INFO     | inbound.agent:_receive_from_plivo:484 - Barge-in detected, clearing audio queue
+2026-04-09 20:48:21.023 | INFO     | inbound.speechmatics_stt:_handle_message:161 - STT EndOfTurn (turn_id=1): And what's the population?
+2026-04-09 20:48:21.023 | INFO     | inbound.agent:_handle_transcript:344 - Processing user input: And what's the population?
+2026-04-09 20:48:21.390 | DEBUG    | utils:process:230 - VAD: speech ended (prob=0.00)
+2026-04-09 20:48:21.391 | DEBUG    | inbound.agent:_receive_from_plivo:499 - VAD: speech ended
+2026-04-09 20:48:21.739 | INFO     | inbound.agent:generate_response:258 - LLM response: The population of Paris is about two million people. It's one of the most densely populated cities i...
+2026-04-09 20:48:22.058 | DEBUG    | inbound.agent:synthesize:211 - ElevenLabs TTS: synthesized 349972 bytes
+2026-04-09 20:48:22.104 | INFO     | inbound.speechmatics_stt:_handle_message:161 - STT EndOfTurn (turn_id=2): Of Paris.
+2026-04-09 20:48:22.104 | INFO     | inbound.agent:_handle_transcript:344 - Processing user input: Of Paris.
+2026-04-09 20:48:22.817 | INFO     | inbound.agent:generate_response:258 - LLM response: Yes, that's right. I was referring to the city of Paris proper.
+...
+2026-04-09 20:48:23.091 | DEBUG    | inbound.agent:synthesize:211 - ElevenLabs TTS: synthesized 211766 bytes
+2026-04-09 20:48:23.122 | INFO     | inbound.agent:_handle_transcript:370 - turn 2: perceived latency = 1732ms (user_stop→tts) | transcript='Of Paris.'
+2026-04-09 20:48:36.090 | DEBUG    | utils:process:222 - VAD: speech started (prob=0.97)
+2026-04-09 20:48:36.091 | INFO     | inbound.agent:_receive_from_plivo:484 - Barge-in detected, clearing audio queue
+2026-04-09 20:48:38.330 | DEBUG    | utils:process:230 - VAD: speech ended (prob=0.00)
+2026-04-09 20:48:38.330 | DEBUG    | inbound.agent:_receive_from_plivo:499 - VAD: speech ended
+2026-04-09 20:48:38.353 | INFO     | inbound.speechmatics_stt:_handle_message:161 - STT EndOfTurn (turn_id=3): And her
+2026-04-09 20:48:38.354 | INFO     | inbound.agent:_handle_transcript:344 - Processing user input: And her
+2026-04-09 20:48:39.063 | INFO     | inbound.agent:generate_response:258 - LLM response: I'm sorry, I'm not sure what you're asking. Can you please clarify?
+...
+2026-04-09 20:48:39.381 | DEBUG    | inbound.agent:synthesize:211 - ElevenLabs TTS: synthesized 191704 bytes
+2026-04-09 20:48:39.407 | INFO     | inbound.agent:_handle_transcript:370 - turn 3: perceived latency = 1077ms (user_stop→tts) | transcript='And her'
+2026-04-09 20:48:44.709 | DEBUG    | utils:process:222 - VAD: speech started (prob=0.98)
+2026-04-09 20:48:44.710 | INFO     | inbound.agent:_receive_from_plivo:484 - Barge-in detected, clearing audio queue
+2026-04-09 20:48:47.969 | DEBUG    | utils:process:230 - VAD: speech ended (prob=0.00)
+2026-04-09 20:48:47.970 | DEBUG    | inbound.agent:_receive_from_plivo:499 - VAD: speech ended
+2026-04-09 20:48:48.393 | INFO     | inbound.speechmatics_stt:_handle_message:161 - STT EndOfTurn (turn_id=4): How do you compare Paris to New York?
+2026-04-09 20:48:48.393 | INFO     | inbound.agent:_handle_transcript:344 - Processing user input: How do you compare Paris to New York?
+2026-04-09 20:48:49.324 | INFO     | inbound.agent:generate_response:258 - LLM response: Paris and New York are both iconic global cities with unique charms. Paris is known for its rich his...
+2026-04-09 20:48:50.062 | DEBUG    | inbound.agent:synthesize:211 - ElevenLabs TTS: synthesized 1040998 bytes
+2026-04-09 20:48:50.166 | INFO     | inbound.agent:_handle_transcript:370 - turn 4: perceived latency = 2197ms (user_stop→tts) | transcript='How do you compare Paris to New York?'
+2026-04-09 20:49:14.691 | DEBUG    | utils:process:222 - VAD: speech started (prob=0.94)
+2026-04-09 20:49:14.693 | INFO     | inbound.agent:_receive_from_plivo:484 - Barge-in detected, clearing audio queue
+2026-04-09 20:49:16.050 | DEBUG    | utils:process:230 - VAD: speech ended (prob=0.01)
+2026-04-09 20:49:16.050 | DEBUG    | inbound.agent:_receive_from_plivo:499 - VAD: speech ended
+INFO:     connection closed
+2026-04-09 20:49:16.650 | INFO     | inbound.speechmatics_stt:close:114 - Speechmatics STT closed
+2026-04-09 20:49:16.655 | INFO     | inbound.agent:_dump_metrics:425 - metrics → 7c1f8a2d-bb4c-4985-bd80-9a8ed4e19355-speechmatics-smart.json  | turns=5  avg_perceived=1669ms  min=1077ms  max=2197ms
+2026-04-09 20:49:16.655 | INFO     | inbound.agent:run:401 - Voice agent ended for call 7c1f8a2d-bb4c-4985-bd80-9a8ed4e19355
+2026-04-09 20:49:16.932 | INFO     | inbound.server:hangup_webhook:194 - Call ended: CallUUID=7c1f8a2d-bb4c-4985-bd80-9a8ed4e19355, Duration=77s, HangupCause=NORMAL_CLEARING
+INFO:     18.211.27.222:0 - "POST /hangup HTTP/1.1" 200 OK
+INFO:     Shutting down
+INFO:     Waiting for application shutdown.
+INFO:     Application shutdown complete.
+INFO:     Finished server process [98134]
