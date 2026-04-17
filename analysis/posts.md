@@ -2,20 +2,24 @@
 
 ## LinkedIn
 
-Got early access to Speechmatics' new Voice Agent API — an STT service built specifically for voice agents instead of general transcription.
+Got early access to Speechmatics' Voice Agent API preview — STT built specifically for voice agents, with turn detection baked into the server instead of something you bolt on locally.
 
-The interesting part isn't the transcription itself. It's that they've moved turn detection server-side and exposed it as a real-time prediction signal.
+I tested it on real Plivo phone calls against a Deepgram Nova-2 baseline. Same LLM (Gemini 2.0 Flash), same TTS (ElevenLabs), same telephony. Only the STT changed.
 
-When your user is speaking, the API streams an EndOfTurnPrediction with a predicted_wait countdown. During mid-sentence speech it sits around 0.85s. Right before a natural endpoint it drops to 0.01s — roughly 150-300ms before the deterministic EndOfTurn event fires. That's enough lead time to speculatively kick off your LLM call before the user finishes speaking.
+Here's what I found.
 
-They offer four profiles (agile/adaptive/smart/external) that trade off speed vs accuracy. The smart profile runs a server-side ML acoustic model — conceptually the same thing you'd build locally with something like Pipecat's Smart Turn, but hosted and maintained by Speechmatics.
+The interesting bit is the turn detection architecture. The server streams an EndOfTurnPrediction signal with a predicted_wait countdown while the user is still speaking. Mid-sentence it reads around 0.85s. Right before a natural endpoint it drops to 0.01. That gives you roughly 150-300ms of lead time to speculatively start your LLM call before the user finishes speaking. No other STT vendor exposes this in their API right now.
 
-I tested it on a real Plivo phone call against a baseline Deepgram pipeline. Same LLM (Gemini 2.0 Flash), same TTS (ElevenLabs), same telephony. The turn detection signals worked as advertised. Transcription accuracy on 8kHz telephony audio needs improvement — some mangled transcripts and unnecessary turn splits — but this is a preview build and the architecture is sound.
+I implemented the speculative kickoff. It didn't work — predicted_wait dips below the threshold on natural mid-sentence pauses (breaths, hesitations), so 3 of 4 turns fired too early with incomplete text. You need to gate it on their SmartTurnResult acoustic prediction as a second signal, not just use predicted_wait alone. That's worth building but it's not trivial.
 
-The speculative-kickoff pattern this enables is where voice agent latency optimization is heading. Instead of waiting for silence → final transcript → LLM, you overlap inference with the tail end of speech. Whether it's Speechmatics doing it server-side or you doing it locally with Smart Turn, that's the direction.
+The bigger discovery was a config parameter. The smart profile's default endpointing delay on 8kHz phone audio was 3-5 seconds. On a phone call, that feels like the line is dead. Setting max_delay=1.0 in the transcription config dropped it to a median of 1.3 seconds with clean transcription. That one line made the difference between unusable and viable.
+
+Their adaptive profile was too aggressive for natural speech — fragmented one question across four separate turns. Smart profile with max_delay=1.0 was the only configuration that produced both clean transcripts and acceptable latency.
+
+Bottom line: the turn detection signals are the real differentiator. The transcription quality on 8kHz telephony is roughly comparable to Deepgram Nova-2. If they document max_delay as a first-class tuning knob for telephony and you implement SmartTurnResult-gated speculative kickoff, this could be the fastest voice agent STT pipeline available. Right now it needs that tuning work to get there.
 
 ---
 
 ## X
 
-Tested Speechmatics' new Voice Agent API — STT built for voice agents with server-side turn prediction. Streams a real-time "predicted_wait" countdown you can use to speculatively kick off LLM inference before the user finishes speaking. Turn detection architecture is solid. Accuracy needs work on 8kHz telephony.
+Tested Speechmatics' Voice Agent API on real phone calls. Default smart profile has 3-5s endpointing delay on 8kHz audio. Setting max_delay=1.0 drops it to 1.3s median. Their predicted_wait signal for speculative LLM kickoff is the right idea but needs SmartTurnResult gating — fires false on mid-sentence pauses alone.
